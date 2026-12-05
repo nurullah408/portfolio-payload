@@ -1,43 +1,74 @@
 import { getCachedGlobal } from '@/utilities/getGlobals'
+import { AsciiReveal } from '@/components/AsciiReveal'
 import { CMSLink } from '@/components/Link'
 import RichText from '@/components/RichText'
 
 export async function Footer() {
   const footerData = await getCachedGlobal('footer', 1)()
 
+  const { email, note } = footerData || {}
+  const heading = footerData?.heading || 'Get in touch'
+  const owner = footerData?.owner || 'Nurullah'
   const navItems = footerData?.navItems || []
-
-  const content = footerData?.Content ?? null
+  const socials = footerData?.socials || []
+  const content = footerData?.Content || []
 
   return (
-    <footer className="min-h-[99vh] mt-auto border-t border-border bg-black dark:bg-card text-white">
-      <div className="container py-8 gap-8 flex flex-col md:flex-row md:justify-center">
-        <div>
-          {content &&
-            content.length > 0 &&
-            content.map((col, index) => {
-              const { columns } = col
-
-              return (
-                <div key={index} className="flex flex-col gap-4">
-                  {columns &&
-                    columns.length > 0 &&
-                    columns.map((item, i) => {
-                      const { richText } = item
-                      return richText ? (
-                        <RichText
-                          key={i}
-                          className="text-3xl"
-                          data={richText}
-                          enableGutter={false}
-                        />
-                      ) : null
-                    })}
-                </div>
-              )
-            })}
+    <footer className="mt-auto bg-brand-blue text-foreground">
+      <AsciiReveal
+        className="flex min-h-[min(100svh,52rem)] flex-col justify-between gap-16 py-16 md:py-24"
+        id="contact"
+      >
+        <div className="container flex flex-col gap-6">
+          <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-bold leading-none tracking-[-0.03em]">
+            {heading}
+          </h2>
+          {note && <p className="max-w-[34em] text-lg text-white/80">{note}</p>}
+          {email && (
+            <a
+              className="mt-4 block text-[clamp(1.75rem,5.5vw,5rem)] font-bold leading-none tracking-[-0.03em] text-brand-lime decoration-[0.06em] underline-offset-[0.12em] [overflow-wrap:anywhere] hover:underline"
+              href={`mailto:${email}`}
+            >
+              {email}
+            </a>
+          )}
+          {content.map((block, index) => (
+            <div className="flex max-w-[40rem] flex-col gap-4" key={index}>
+              {(block.columns || []).map((col, i) =>
+                col.richText ? <RichText data={col.richText} enableGutter={false} key={i} /> : null,
+              )}
+            </div>
+          ))}
         </div>
-      </div>
+
+        <div className="container grid gap-10 border-t border-white/25 pt-8 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-16">
+          <p className="text-sm text-white/75 md:self-end">
+            © {new Date().getFullYear()} {owner}
+          </p>
+          {socials.length > 0 && (
+            <nav aria-label="Elsewhere">
+              <ul className="flex flex-col gap-2">
+                {socials.map(({ link }, i) => (
+                  <li key={i}>
+                    <CMSLink className="font-medium hover:text-brand-lime" {...link} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          {navItems.length > 0 && (
+            <nav aria-label="Footer">
+              <ul className="flex flex-col gap-2">
+                {navItems.map(({ link }, i) => (
+                  <li key={i}>
+                    <CMSLink className="font-medium hover:text-brand-lime" {...link} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
+      </AsciiReveal>
     </footer>
   )
 }

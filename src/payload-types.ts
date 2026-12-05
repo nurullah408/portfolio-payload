@@ -158,6 +158,20 @@ export interface UserAuthOperations {
 export interface Page {
   id: number;
   title: string;
+  intro?: {
+    /**
+     * A large first letter of the header logo that travels into the logo as the page scrolls. Shown above the hero. The letter comes from Globals → Header → Logo.
+     */
+    enabled?: boolean | null;
+    /**
+     * Optional line under the letter, e.g. your name and role. Fades out as the letter moves.
+     */
+    caption?: string | null;
+    size?: ('medium' | 'large' | 'fill') | null;
+    color?: ('lime' | 'blue' | 'foreground') | null;
+    background?: ('page' | 'blue') | null;
+    scrollLength?: ('short' | 'normal' | 'long') | null;
+  };
   hero: {
     type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact';
     richText?: {
@@ -1050,6 +1064,16 @@ export interface PayloadMigration {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
+  intro?:
+    | T
+    | {
+        enabled?: T;
+        caption?: T;
+        size?: T;
+        color?: T;
+        background?: T;
+        scrollLength?: T;
+      };
   hero?:
     | T
     | {
@@ -1628,6 +1652,10 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface Header {
   id: number;
+  /**
+   * Logo text in the header. The N intro block travels into its first letter.
+   */
+  logo?: string | null;
   navItems?:
     | {
         link: {
@@ -1657,6 +1685,38 @@ export interface Header {
  */
 export interface Footer {
   id: number;
+  heading?: string | null;
+  /**
+   * One or two lines: what you are open to and how fast you reply.
+   */
+  note?: string | null;
+  /**
+   * Shown large as the main way to reach you.
+   */
+  email?: string | null;
+  /**
+   * e.g. GitHub, LinkedIn, CV.
+   */
+  socials?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
   navItems?:
     | {
         link: {
@@ -1677,6 +1737,13 @@ export interface Footer {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Used in the copyright line: © year owner.
+   */
+  owner?: string | null;
+  /**
+   * Optional rich text shown under the email.
+   */
   Content?: ContentBlock[] | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1686,6 +1753,7 @@ export interface Footer {
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
+  logo?: T;
   navItems?:
     | T
     | {
@@ -1709,6 +1777,23 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
+  heading?: T;
+  note?: T;
+  email?: T;
+  socials?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
   navItems?:
     | T
     | {
@@ -1723,6 +1808,7 @@ export interface FooterSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  owner?: T;
   Content?:
     | T
     | {
