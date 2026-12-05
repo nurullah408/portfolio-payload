@@ -2,13 +2,14 @@ import React from 'react'
 
 import type { Page } from '@/payload-types'
 
+import { AsciiReveal } from '@/components/AsciiReveal'
 import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
 
 export const MediumImpactHero: React.FC<Page['hero']> = ({ links, media, richText }) => {
   return (
-    <div className="">
+    <AsciiReveal className="py-16">
       <div className="container mb-8">
         {richText && <RichText className="mb-6" data={richText} enableGutter={false} />}
 
@@ -41,6 +42,6 @@ export const MediumImpactHero: React.FC<Page['hero']> = ({ links, media, richTex
           </div>
         )}
       </div>
-    </div>
+    </AsciiReveal>
   )
 }

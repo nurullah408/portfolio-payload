@@ -2,6 +2,7 @@ import React from 'react'
 
 import type { Page } from '@/payload-types'
 
+import { AsciiReveal } from '@/components/AsciiReveal'
 import RichText from '@/components/RichText'
 
 type LowImpactHeroType =
@@ -16,10 +17,12 @@ type LowImpactHeroType =
 
 export const LowImpactHero: React.FC<LowImpactHeroType> = ({ children, richText }) => {
   return (
-    <div className="container mt-16">
-      <div className="max-w-[48rem]">
-        {children || (richText && <RichText data={richText} enableGutter={false} />)}
+    <AsciiReveal className="py-16">
+      <div className="container">
+        <div className="max-w-[48rem]">
+          {children || (richText && <RichText data={richText} enableGutter={false} />)}
+        </div>
       </div>
-    </div>
+    </AsciiReveal>
   )
 }
