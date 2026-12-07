@@ -1,6 +1,7 @@
 services:
   postgres:
-    image: postgres:latest
+    # Pinned major version: a new major can't read an older data directory without pg_upgrade.
+    image: postgres:19
     container_name: portfolio_postgres
     restart: unless-stopped
     ports:
@@ -16,7 +17,8 @@ services:
       retries: 5
       start_period: 10s
     volumes:
-      - data:/data/db
+      # Postgres 18+ keeps its data under /var/lib/postgresql (PGDATA is a versioned subfolder).
+      - data:/var/lib/postgresql
     logging:
       driver: none
 
@@ -35,7 +37,9 @@ services:
       - .:/app
       - /app/node_modules # anonymous volume prevents host node_modules from leaking in
     working_dir: /app/
-    command: sh -c "corepack enable && corepack prepare pnpm@latest --activate && pnpm install && pnpm dev"
+    # pnpm version comes from package.json "packageManager"; --frozen-lockfile installs exactly
+    # the lockfile and never rewrites it (the host shares this lockfile through the bind mount).
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm dev"
     depends_on:
       postgres:
         condition: service_healthy

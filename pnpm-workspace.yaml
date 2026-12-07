@@ -3,3 +3,7 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   workerd: true
+
+# Don't reinstall node_modules automatically before `pnpm exec` / `pnpm run` when it is out of
+# sync with the lockfile; warn instead and let a person run `pnpm install`.
+verifyDepsBeforeRun: warn
