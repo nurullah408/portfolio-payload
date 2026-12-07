@@ -8,7 +8,8 @@ import type { Post } from '@/payload-types'
 
 import { Media } from '@/components/Media'
 
-export type CardPostData = Pick<Post, 'slug' | 'categories' | 'meta' | 'title'>
+export type CardPostData = Pick<Post, 'slug' | 'categories' | 'meta' | 'title'> &
+  Partial<Pick<Post, 'heroImage'>>
 
 export const Card: React.FC<{
   alignItems?: 'center'
@@ -21,8 +22,10 @@ export const Card: React.FC<{
   const { card, link } = useClickableCard({})
   const { className, doc, relationTo, showCategories, title: titleFromProps } = props
 
-  const { slug, categories, meta, title } = doc || {}
+  const { slug, categories, heroImage, meta, title } = doc || {}
   const { description, image: metaImage } = meta || {}
+  // SEO image first, then the post's hero image; ids (unpopulated) don't count.
+  const image = [metaImage, heroImage].find((img) => img && typeof img === 'object')
 
   const hasCategories = categories && Array.isArray(categories) && categories.length > 0
   const titleToUse = titleFromProps || title
@@ -37,9 +40,17 @@ export const Card: React.FC<{
       )}
       ref={card.ref}
     >
-      <div className="relative w-full ">
-        {!metaImage && <div className="">No image</div>}
-        {metaImage && typeof metaImage !== 'string' && <Media resource={metaImage} size="33vw" />}
+      <div className="relative aspect-video w-full overflow-hidden">
+        {image && typeof image === 'object' ? (
+          <Media fill imgClassName="object-cover" resource={image} size="33vw" />
+        ) : (
+          // No image: a royal-blue field with the title's first letter, cropped at the corner.
+          <div aria-hidden="true" className="absolute inset-0 bg-brand-blue">
+            <span className="absolute -bottom-[0.18em] right-[0.06em] select-none font-display text-[clamp(8rem,22vw,13rem)] font-bold leading-none text-brand-lime">
+              {(titleToUse || '').trim().charAt(0)}
+            </span>
+          </div>
+        )}
       </div>
       <div className="p-4">
         {showCategories && hasCategories && (

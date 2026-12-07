@@ -103,3 +103,11 @@
   rotate: 0deg;
   opacity: 0;
 }
+
+/* On phones the container padding is only 1rem, so pull the rails in a little: the x marks
+   straddle the rail (5.5px each side) and must not stick out past the screen edge. */
+@media (max-width: 639px) {
+  :root {
+    --grid-inset: -0.5rem;
+  }
+}
