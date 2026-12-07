@@ -4,14 +4,17 @@ import { PayloadRedirects } from '@/components/PayloadRedirects'
 import configPromise from '@payload-config'
 import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 import { draftMode } from 'next/headers'
+import Link from 'next/link'
 import React, { cache } from 'react'
-import { homeStatic } from '@/endpoints/seed/home-static'
+
+import { Button } from '@/components/ui/button'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { LogoLetterIntro } from '@/components/NIntro/LogoLetterIntro'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -49,22 +52,33 @@ export default async function Page({ params: paramsPromise }: Args) {
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
   const url = '/' + decodedSlug
-  let page: RequiredDataFromCollectionSlug<'pages'> | null
-
-  page = await queryPageBySlug({
+  const page: RequiredDataFromCollectionSlug<'pages'> | null = await queryPageBySlug({
     slug: decodedSlug,
   })
 
-  // Remove this code once your website is seeded
-  if (!page && slug === 'home') {
-    page = homeStatic
+  // No "home" page in the database yet: point to the admin instead of a bare 404.
+  if (!page && decodedSlug === 'home') {
+    return (
+      <div className="container py-28">
+        <h1 className="mb-4 text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.03em]">
+          No homepage yet
+        </h1>
+        <p className="mb-8 max-w-[34em] text-lg text-muted-foreground">
+          Create a page with the slug <code className="text-brand-lime">home</code>, choose a hero
+          and add blocks to its layout, then publish it.
+        </p>
+        <Button asChild>
+          <Link href="/admin/collections/pages/create">Create the homepage</Link>
+        </Button>
+      </div>
+    )
   }
 
   if (!page) {
     return <PayloadRedirects url={url} />
   }
 
-  const { hero, layout } = page
+  const { hero, intro, layout } = page
 
   return (
     <article className="pt-16 pb-24">
@@ -74,6 +88,7 @@ export default async function Page({ params: paramsPromise }: Args) {
 
       {draft && <LivePreviewListener />}
 
+      {intro?.enabled && <LogoLetterIntro intro={intro} />}
       <RenderHero {...hero} />
       <RenderBlocks blocks={layout} />
     </article>

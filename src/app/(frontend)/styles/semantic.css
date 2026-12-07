@@ -1,0 +1,70 @@
+@import './tokens.css';
+
+:root {
+  /* Brand palette: royal blue, lime, deep gray */
+  --brand-blue: #1c3fcf;
+  --brand-lime: #b8f03a;
+  --brand-ink: #0b1440;
+  --brand-gray: #2e323a;
+
+  /* Surfaces */
+  --background: #1b1e24;
+  --foreground: #eceef4;
+
+  --card: var(--brand-gray);
+  --card-foreground: #eceef4;
+
+  /* Brand */
+  --primary: var(--brand-lime);
+  --primary-foreground: var(--brand-ink);
+
+  --secondary: var(--brand-gray);
+  --secondary-foreground: #eceef4;
+
+  --accent: var(--brand-blue);
+  --accent-foreground: #eceef4;
+
+  /* Feedback */
+  --destructive: var(--color-red-500);
+  --destructive-foreground: var(--color-stone-50);
+
+  /* UI */
+  --border: #4a505c;
+  --input: #4a505c;
+  --ring: var(--brand-lime);
+
+  --muted: var(--brand-gray);
+  --muted-foreground: #c9cdd8;
+}
+
+@theme inline {
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-gray: var(--brand-gray);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+}

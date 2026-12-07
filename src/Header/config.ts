@@ -10,6 +10,14 @@ export const Header: GlobalConfig = {
   },
   fields: [
     {
+      name: 'logo',
+      type: 'text',
+      defaultValue: 'NUR',
+      admin: {
+        description: 'Logo text in the header. The N intro block travels into its first letter.',
+      },
+    },
+    {
       name: 'navItems',
       type: 'array',
       fields: [

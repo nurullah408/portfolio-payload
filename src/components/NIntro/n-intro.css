@@ -1,0 +1,155 @@
+/*
+ * Logo letter intro. A normal section in the page flow: on scroll its letter stays pinned
+ * (position: sticky) while it travels into the header logo, then the section scrolls away.
+ * The scroll range is the section's own pinned stretch, measured in JS as --n-start/--n-end.
+ * Enhanced only when scroll timelines are supported and motion is allowed (html.n-intro).
+ * Settings (from the page's Intro tab) arrive as data attributes on the section.
+ */
+
+.n-intro-section {
+  position: relative;
+  --n-color: var(--brand-lime);
+}
+
+.n-intro-section[data-background='blue'] {
+  background: var(--brand-blue);
+}
+
+.n-intro-section[data-color='blue'] {
+  --n-color: var(--brand-blue);
+}
+
+.n-intro-section[data-color='foreground'] {
+  --n-color: var(--foreground);
+}
+
+/* Above the sticky header (z-20) so the letter can land on the logo; never blocks clicks. */
+.n-intro-pin {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  height: 100svh;
+  padding-inline: 1rem;
+  pointer-events: none;
+}
+
+.n-intro-letter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--n-color);
+  user-select: none;
+}
+
+/* Start sizes. "Fill" is refined in JS to the largest size that fits; this is its fallback. */
+.n-intro-section[data-size='medium'] .n-intro-letter {
+  font-size: min(42svh, 60vw);
+}
+
+.n-intro-section[data-size='large'] .n-intro-letter,
+.n-intro-section[data-size='fill'] .n-intro-letter {
+  font-size: min(62svh, 85vw);
+}
+
+.n-intro-caption {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.125rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.n-intro-section[data-background='blue'] .n-intro-caption {
+  color: color-mix(in oklab, var(--foreground) 85%, transparent);
+}
+
+/* Scroll length: section height = one pinned screen + the journey. */
+html.n-intro .n-intro-section[data-length='short'] {
+  height: 150svh;
+}
+
+html.n-intro .n-intro-section[data-length='normal'] {
+  height: 200svh;
+}
+
+html.n-intro .n-intro-section[data-length='long'] {
+  height: 250svh;
+}
+
+html.n-intro .n-intro-letter {
+  transform-origin: 0 0;
+  animation:
+    n-intro-travel linear both,
+    n-intro-gone linear forwards;
+  animation-timeline: scroll(root), scroll(root);
+  animation-range:
+    var(--n-start) var(--n-end),
+    var(--n-end) calc(var(--n-end) + 1px);
+}
+
+@keyframes n-intro-travel {
+  from {
+    transform: none;
+    color: var(--n-color);
+  }
+  to {
+    transform: translate(var(--n-dx), var(--n-dy)) scale(var(--n-scale));
+    color: var(--n-end-color);
+  }
+}
+
+/* Once it has landed, the header's own letter takes over. */
+@keyframes n-intro-gone {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The caption steps aside over the first quarter of the journey. */
+html.n-intro .n-intro-caption {
+  animation: n-intro-caption-out linear both;
+  animation-timeline: scroll(root);
+  animation-range: var(--n-start) var(--n-caption-end);
+}
+
+@keyframes n-intro-caption-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+/* The header logo is hidden only during the journey (no fill: visible before and after). */
+html.n-intro [data-logo-n] {
+  animation: n-intro-logo-hide linear;
+  animation-timeline: scroll(root);
+  animation-range: var(--n-start) var(--n-end);
+}
+
+html.n-intro [data-logo-rest] {
+  animation: n-intro-rest linear;
+  animation-timeline: scroll(root);
+  animation-range: var(--n-start) var(--n-end);
+}
+
+@keyframes n-intro-logo-hide {
+  from,
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes n-intro-rest {
+  0%,
+  80% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

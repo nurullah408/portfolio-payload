@@ -1,0 +1,105 @@
+/*
+ * Page grid: two hairline rails down the page and a hairline at the top of each section,
+ * with small x marks where they cross. The rails sit 0.75rem outside the content edge.
+ */
+
+:root {
+  --grid-line: color-mix(in oklab, var(--foreground) 14%, transparent);
+  --grid-mark: var(--brand-lime);
+  --grid-inset: -0.75rem;
+}
+
+.grid-rails {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.grid-frame {
+  position: relative;
+  height: 100%;
+  margin-inline: var(--grid-inset);
+}
+
+.grid-rails .grid-frame {
+  border-inline: 1px solid var(--grid-line);
+}
+
+.grid-rule {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 11;
+  height: 0;
+  pointer-events: none;
+}
+
+.grid-rule.is-top {
+  top: 0;
+}
+
+.grid-rule.is-bottom {
+  bottom: 0;
+}
+
+.grid-rule-line {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: var(--grid-line);
+  transform-origin: 0 50%;
+  transition: transform 1.2s var(--ease-cinematic);
+}
+
+.grid-x {
+  position: absolute;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
+  rotate: 45deg;
+  transition:
+    rotate 0.8s var(--ease-cinematic) 0.4s,
+    opacity 0.4s linear 0.2s;
+}
+
+.grid-x.is-left {
+  left: 0;
+}
+
+.grid-x.is-right {
+  left: 100%;
+}
+
+/* A plus made of two 1px strokes; rotated 45deg it reads as an x. */
+.grid-x::before,
+.grid-x::after {
+  content: '';
+  position: absolute;
+  background: var(--grid-mark);
+}
+
+.grid-x::before {
+  left: 5px;
+  top: 0;
+  width: 1px;
+  height: 11px;
+}
+
+.grid-x::after {
+  left: 0;
+  top: 5px;
+  width: 11px;
+  height: 1px;
+}
+
+/* Before a section is revealed: line undrawn, marks still a faint plus. */
+.grid-rule[data-drawn='false'] .grid-rule-line {
+  transform: scaleX(0);
+}
+
+.grid-rule[data-drawn='false'] .grid-x {
+  rotate: 0deg;
+  opacity: 0;
+}
