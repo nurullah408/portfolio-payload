@@ -27,15 +27,13 @@ Dev runs in Docker (`docker-compose.yml`):
 ## Checks before handing work back
 
 ```sh
+pnpm lint                               # must pass, warnings count as errors
 pnpm exec tsc --noEmit                  # must pass
 pnpm exec prettier --check <changed files>
 pnpm generate:types                     # after any collection/global/block/field change
 pnpm test:int                           # vitest (tests/int)
 pnpm test:e2e                           # playwright (tests/e2e), needs the app running
 ```
-
-`pnpm lint` currently crashes with "Converting circular structure to JSON" (pre-existing
-ESLint config issue). Don't treat that as your failure; don't "fix" it as a side quest.
 
 Say plainly what you verified and what you didn't (for example "type-checks, not viewed in a
 browser").
@@ -56,6 +54,43 @@ browser").
 | Design tokens                                      | `src/app/(frontend)/styles/{semantic,typography,motion,spacing,tokens}.css` |
 | Generated types (do not hand-edit)                 | `src/payload-types.ts`                                                      |
 | Seed (admin "Seed" button)                         | `src/endpoints/seed`                                                        |
+
+## Lint rules
+
+`eslint.config.mjs` enforces the patterns below. Two hooks run it, so nobody has to remember:
+
+- **Claude Code** (`.claude/settings.json`): after every `Edit` or `Write`, lint and prettier
+  run on that file and errors go back to the agent. Fix them before moving on.
+- **git** (`.githooks/pre-commit`): lint and prettier on staged files, then `tsc`. `pnpm install`
+  turns it on (`git config core.hooksPath .githooks`).
+
+| Enforced                                                            | Do this instead                                     |
+| ------------------------------------------------------------------- | --------------------------------------------------- |
+| `../` or `src/` import paths                                        | `@/…` (`./` is fine for siblings)                   |
+| `next/image`, `<img>`                                               | `Media` from `@/components/Media`                   |
+| Raw hex, default Tailwind palette (`red-500`)                       | Design tokens (`bg-brand-blue`, `text-destructive`) |
+| Literal text in JSX anywhere visitors see it                        | A CMS field                                         |
+| `export default` in blocks and heroes                               | Named export                                        |
+| Block config without `interfaceName`                                | Set it                                              |
+| `scroll` / `wheel` listeners                                        | CSS `animation-timeline`                            |
+| `overflow-hidden` on `AsciiReveal`                                  | Leave it off                                        |
+| Type imports without `import type`                                  | `import type`                                       |
+| `any`, `@ts-ignore`, `@ts-nocheck`, unused variables, `console.log` | Real types; `_` prefix; `console.warn` / `error`    |
+| `eslint-disable` without rule names and a reason                    | `// eslint-disable-next-line <rule> -- <reason>`    |
+| A Pages block missing from `RenderBlocks.tsx` (checked by `tsc`)    | Register it                                         |
+
+Don't get around a rule. Changing `eslint.config.mjs`, the hooks, or `eslint-suppressions.json`,
+and adding an `eslint-disable`, all need the user's OK.
+
+`eslint-suppressions.json` lists violations that existed before the rules did. It only shrinks:
+new code gets no entry, and the pre-commit hook rejects a higher count. A suppression counts
+per file and rule, so one new violation makes lint report all of that rule's violations in the
+file. After fixing old ones, run `pnpm exec eslint . --prune-suppressions`.
+
+Lint does **not** check these. They are on you and on review: CMS modelling beyond literal JSX
+text (fallback strings, `select` presets), schema and data safety, regenerated types, fonts,
+wrapping sections in `AsciiReveal`, no-JS and reduced-motion behaviour, and the "AI-made"
+look.
 
 ## Rules
 

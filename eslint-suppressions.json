@@ -1,0 +1,138 @@
+{
+  "src/Header/Component.client.tsx": {
+    "local/require-disable-reason": {
+      "count": 2
+    },
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/Header/Nav/index.tsx": {
+    "react/jsx-no-literals": {
+      "count": 1
+    }
+  },
+  "src/app/(frontend)/[slug]/page.tsx": {
+    "react/jsx-no-literals": {
+      "count": 5
+    }
+  },
+  "src/app/(frontend)/not-found.tsx": {
+    "react/jsx-no-literals": {
+      "count": 3
+    }
+  },
+  "src/app/(frontend)/posts/page.tsx": {
+    "react/jsx-no-literals": {
+      "count": 1
+    }
+  },
+  "src/app/(frontend)/posts/page/[pageNumber]/page.tsx": {
+    "react/jsx-no-literals": {
+      "count": 1
+    }
+  },
+  "src/app/(frontend)/search/page.tsx": {
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/blocks/Form/Checkbox/index.tsx": {
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/blocks/Form/Component.tsx": {
+    "local/require-disable-reason": {
+      "count": 1
+    },
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/blocks/Form/Country/index.tsx": {
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/blocks/Form/Email/index.tsx": {
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/blocks/Form/Number/index.tsx": {
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/blocks/Form/Select/index.tsx": {
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/blocks/Form/State/index.tsx": {
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/blocks/Form/Text/index.tsx": {
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/blocks/Form/Textarea/index.tsx": {
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/components/AsciiReveal/index.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/Card/index.tsx": {
+    "react-hooks/refs": {
+      "count": 2
+    }
+  },
+  "src/components/Logo/Logo.tsx": {
+    "local/require-disable-reason": {
+      "count": 1
+    }
+  },
+  "src/components/ui/pagination.tsx": {
+    "react/jsx-no-literals": {
+      "count": 3
+    }
+  },
+  "src/heros/PostHero/index.tsx": {
+    "react/jsx-no-literals": {
+      "count": 2
+    }
+  },
+  "src/providers/Theme/InitTheme/index.tsx": {
+    "local/require-disable-reason": {
+      "count": 1
+    }
+  },
+  "src/providers/Theme/ThemeSelector/index.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/providers/Theme/index.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/utilities/deepMerge.ts": {
+    "local/require-disable-reason": {
+      "count": 1
+    }
+  },
+  "src/utilities/useClickableCard.ts": {
+    "local/require-disable-reason": {
+      "count": 3
+    }
+  }
+}
