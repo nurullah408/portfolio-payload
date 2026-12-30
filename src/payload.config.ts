@@ -22,7 +22,18 @@ const dirname = path.dirname(filename)
 
 export default buildConfig({
   admin: {
+    meta: {
+      icons: [
+        { rel: 'icon', sizes: '32x32', type: 'image/x-icon', url: '/favicon.ico' },
+        { rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' },
+      ],
+      openGraph: { images: [`${getServerSideURL()}/og-image.webp`] },
+    },
     components: {
+      graphics: {
+        Icon: '@/components/Brand#Icon',
+        Logo: '@/components/Brand#Logo',
+      },
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
       beforeLogin: ['@/components/BeforeLogin'],

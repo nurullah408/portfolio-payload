@@ -48,6 +48,7 @@ browser").
 | Block registry                                 | `src/blocks/RenderBlocks.tsx`                                               |
 | Heroes (shared text and buttons: `HeroText`)   | `src/heros/{HighImpact,MediumImpact,LowImpact,PostHero}`                    |
 | Header / Footer globals                        | `src/Header`, `src/Footer`                                                  |
+| Icons: favicons, share image, admin logo       | `public/`, `src/components/Brand`                                           |
 | ASCII section reveal                           | `src/components/AsciiReveal`                                                |
 | Grid rails, section rules, x marks             | `src/components/Grid`, `src/app/(frontend)/styles/grid.css`                 |
 | Logo letter intro (High impact hero)           | `src/components/NIntro`                                                     |
