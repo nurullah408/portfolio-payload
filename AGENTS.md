@@ -10,7 +10,7 @@ Personal portfolio and blog for Nurullah, built on the Payload CMS 3 **website t
 edited in the Payload admin; components render CMS data and hold no page content.
 
 Stack: Payload 3.89 · Next.js 16 (App Router, Turbopack) · React 19 · Postgres
-(`@payloadcms/db-postgres`, schema **push** in dev, no migrations yet) · Tailwind v4 · pnpm.
+(`@payloadcms/db-postgres`, schema **push** in dev, migrations in production) · Tailwind v4 · pnpm.
 
 ## Running it
 
@@ -123,6 +123,10 @@ look.
 - Stop the dev server before checking out a branch with fewer fields or blocks, and start it
   again only on a branch that has them all. Otherwise push tries to drop what the branch lacks
   and waits at the same prompt, so every request hangs. Never answer `y` there.
+- Production runs migrations, not push. Commit one with every schema change
+  (`pnpm payload migrate:create <name>`); the Vercel production build applies it (`vercel.json`).
+  Fix the generated imports and unused arguments to satisfy lint, and leave the SQL alone.
+- Don't run `pnpm payload migrate` against the dev database: push built its tables.
 - Keep block `slug`s stable; change `labels` instead when only the admin name should change.
 - Never run the seed endpoint without asking: it deletes existing pages and posts.
 
