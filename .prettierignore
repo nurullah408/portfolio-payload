@@ -15,3 +15,7 @@ tsconfig.json
 **/pnpm-lock.yaml
 **/admin/importMap.js
 **/eslint-suppressions.json
+
+# Agent skills installed from payloadcms/skills (.claude/skills links to .agents)
+.agents
+.claude/skills
