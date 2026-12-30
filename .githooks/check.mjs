@@ -5,7 +5,7 @@
  *   node .githooks/check.mjs            Claude Code PostToolUse hook: the edited file (stdin JSON)
  */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, lstatSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 
@@ -25,7 +25,11 @@ const run = (root, pkg, bin, args) => {
   return result.status === 0 ? '' : `${result.stdout}${result.stderr}`.trim()
 }
 
-const checkFiles = (root, files) => {
+const checkFiles = (root, staged) => {
+  // Prettier refuses a symlink it is handed. Whatever it points to is checked as its own file.
+  const files = staged.filter(
+    (file) => !lstatSync(resolve(root, file), { throwIfNoEntry: false })?.isSymbolicLink(),
+  )
   const code = files.filter((file) => CODE.test(file))
   const errors = []
 

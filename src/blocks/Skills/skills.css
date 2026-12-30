@@ -1,0 +1,185 @@
+/* A plain list first, each row between hairlines. The pinned stage is added below. */
+.skills-stage {
+  position: relative;
+}
+
+.skills-title {
+  padding-block: 5rem 1rem;
+}
+
+.skills-body {
+  padding-bottom: 4rem;
+}
+
+.skills-index,
+.skills-step {
+  display: none;
+}
+
+.skills-row {
+  padding-block: 1.75rem;
+}
+
+/* Long names shrink to fit: --len is the number of characters in the name */
+.skills-item {
+  container-type: inline-size;
+}
+
+.skills-group {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.skills-name {
+  font-size: min(clamp(3.5rem, 12vw, 6rem), calc(100cqi / (var(--len) * 0.46)));
+  line-height: 0.95;
+  letter-spacing: normal;
+  color: var(--brand-lime);
+  overflow-wrap: anywhere;
+}
+
+.skills-description {
+  max-width: 32em;
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .skills-name {
+      animation: skills-light linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
+  }
+}
+
+@keyframes skills-light {
+  from {
+    color: color-mix(in oklab, var(--foreground) 40%, transparent);
+  }
+}
+
+/* The stage. data-mode is set by the script, which also checks the screen and motion settings. */
+.skills[data-mode='drum'] {
+  height: calc(100svh + (var(--n) + 0.5) * var(--step));
+}
+
+.skills[data-mode='drum'] > .skills-step {
+  display: block;
+  position: absolute;
+  top: calc(50svh + (var(--i) + 0.5) * var(--step));
+  left: 0;
+  width: 1px;
+  height: var(--step);
+  visibility: hidden;
+}
+
+/* The first skill holds a little longer, so it is still there when the ASCII cover has cleared */
+.skills[data-mode='drum'] > .skills-step:first-of-type {
+  top: 0;
+  height: calc(50svh + 1.5 * var(--step));
+}
+
+.skills[data-mode='drum'] > .skills-step:last-of-type {
+  height: calc(50svh + var(--step));
+}
+
+.skills[data-mode='drum'] .skills-stage {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  padding-block: 2.5rem;
+}
+
+.skills[data-mode='drum'] .skills-title {
+  padding-block: 0;
+}
+
+.skills[data-mode='drum'] .skills-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.skills[data-mode='drum'] .skills-index {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.skills-index-group {
+  margin-top: 0.6rem;
+  font-weight: 600;
+}
+
+.skills-index-name {
+  overflow-wrap: anywhere;
+  color: color-mix(in oklab, var(--foreground) 50%, transparent);
+  transition: color 0.3s;
+}
+
+.skills-index-name[data-on] {
+  color: var(--brand-lime);
+}
+
+.skills[data-mode='drum'] .skills-list {
+  position: relative;
+  height: 100%;
+  perspective: 1000px;
+}
+
+.skills[data-mode='drum'] .skills-row {
+  --d: calc(var(--i) - var(--active, 0));
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transform-origin: 50% 50% -14rem;
+  transform: rotateX(clamp(-75deg, var(--d) * -75deg, 75deg));
+  opacity: calc(1 - max(var(--d), -1 * var(--d)));
+  transition:
+    transform var(--roll) cubic-bezier(0.3, 0, 0.2, 1),
+    opacity var(--roll);
+}
+
+.skills[data-mode='drum'] .skills-row > .grid-x {
+  display: none;
+}
+
+.skills[data-mode='drum'] .skills-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+}
+
+/* The side list shows the group, so the label on the skill is for screen readers only */
+.skills[data-mode='drum'] .skills-group {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skills[data-mode='drum'] .skills-name {
+  font-size: min(clamp(6rem, 15vw, 13rem), calc(100cqi / (var(--len) * 0.46)));
+  color: var(--brand-lime);
+  animation: none;
+}
+
+.skills[data-mode='drum'] .skills-description {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+}

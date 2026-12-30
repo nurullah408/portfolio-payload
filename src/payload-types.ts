@@ -215,7 +215,17 @@ export interface Page {
       | null;
     media?: (number | null) | Media;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  layout: (
+    | LetterIntroBlock
+    | HeadlineBlock
+    | JourneyBlock
+    | SkillsBlock
+    | CallToActionBlock
+    | ContentBlock
+    | MediaBlock
+    | ArchiveBlock
+    | FormBlock
+  )[];
   meta?: {
     title?: string | null;
     /**
@@ -452,6 +462,185 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LetterIntroBlock".
+ */
+export interface LetterIntroBlock {
+  /**
+   * Optional line under the letter, e.g. your role. The letter itself comes from Globals → Header → Logo.
+   */
+  caption?: string | null;
+  size?: ('medium' | 'large' | 'fill') | null;
+  color?: ('lime' | 'blue' | 'foreground') | null;
+  scrollLength?: ('short' | 'normal' | 'long') | null;
+  threeD?: boolean | null;
+  spin?: ('off' | 'slow' | 'normal' | 'fast') | null;
+  reaction?: ('off' | 'gentle' | 'strong') | null;
+  arrow?: boolean | null;
+  /**
+   * Optional. A header link to /#journey jumps to the section with the anchor "journey".
+   */
+  anchor?: string | null;
+  background?: ('page' | 'blue') | null;
+  reveal?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'letterIntro';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeadlineBlock".
+ */
+export interface HeadlineBlock {
+  /**
+   * The page's main heading.
+   */
+  heading: string;
+  text?: string | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'outline') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional. A header link to /#journey jumps to the section with the anchor "journey".
+   */
+  anchor?: string | null;
+  background?: ('page' | 'blue') | null;
+  reveal?: boolean | null;
+  /**
+   * The line runs down the page from the first section with this on to the last.
+   */
+  line?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'headline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "JourneyBlock".
+ */
+export interface JourneyBlock {
+  heading?: string | null;
+  chapters?:
+    | {
+        /**
+         * A year, or a word like "Now".
+         */
+        period: string;
+        title: string;
+        story?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        image?: (number | null) | Media;
+        links?:
+          | {
+              link: {
+                type?: ('reference' | 'custom') | null;
+                newTab?: boolean | null;
+                reference?:
+                  | ({
+                      relationTo: 'pages';
+                      value: number | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'posts';
+                      value: number | Post;
+                    } | null);
+                url?: string | null;
+                label: string;
+              };
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional. A header link to /#journey jumps to the section with the anchor "journey".
+   */
+  anchor?: string | null;
+  background?: ('page' | 'blue') | null;
+  reveal?: boolean | null;
+  /**
+   * The line runs down the page from the first section with this on to the last.
+   */
+  line?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'journey';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SkillsBlock".
+ */
+export interface SkillsBlock {
+  heading?: string | null;
+  groups?:
+    | {
+        name: string;
+        items?:
+          | {
+              name: string;
+              description?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The drum shows one skill at a time on larger screens. Phones get the list.
+   */
+  display?: ('drum' | 'list') | null;
+  pace?: ('short' | 'normal' | 'long') | null;
+  speed?: ('slow' | 'normal' | 'fast') | null;
+  /**
+   * Optional. A header link to /#journey jumps to the section with the anchor "journey".
+   */
+  anchor?: string | null;
+  background?: ('page' | 'blue') | null;
+  reveal?: boolean | null;
+  /**
+   * The line runs down the page from the first section with this on to the last.
+   */
+  line?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'skills';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1099,6 +1288,10 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        letterIntro?: T | LetterIntroBlockSelect<T>;
+        headline?: T | HeadlineBlockSelect<T>;
+        journey?: T | JourneyBlockSelect<T>;
+        skills?: T | SkillsBlockSelect<T>;
         cta?: T | CallToActionBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
@@ -1118,6 +1311,119 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LetterIntroBlock_select".
+ */
+export interface LetterIntroBlockSelect<T extends boolean = true> {
+  caption?: T;
+  size?: T;
+  color?: T;
+  scrollLength?: T;
+  threeD?: T;
+  spin?: T;
+  reaction?: T;
+  arrow?: T;
+  anchor?: T;
+  background?: T;
+  reveal?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeadlineBlock_select".
+ */
+export interface HeadlineBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  background?: T;
+  reveal?: T;
+  line?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "JourneyBlock_select".
+ */
+export interface JourneyBlockSelect<T extends boolean = true> {
+  heading?: T;
+  chapters?:
+    | T
+    | {
+        period?: T;
+        title?: T;
+        story?: T;
+        image?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  background?: T;
+  reveal?: T;
+  line?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SkillsBlock_select".
+ */
+export interface SkillsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  groups?:
+    | T
+    | {
+        name?: T;
+        items?:
+          | T
+          | {
+              name?: T;
+              description?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  display?: T;
+  pace?: T;
+  speed?: T;
+  anchor?: T;
+  background?: T;
+  reveal?: T;
+  line?: T;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

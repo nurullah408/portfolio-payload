@@ -85,11 +85,6 @@
       "count": 2
     }
   },
-  "src/components/AsciiReveal/index.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "src/components/Card/index.tsx": {
     "react-hooks/refs": {
       "count": 2

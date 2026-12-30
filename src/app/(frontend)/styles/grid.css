@@ -111,3 +111,60 @@
     --grid-inset: -0.5rem;
   }
 }
+
+/* The lime line (components/Grid/Thread). Above the rules and ASCII covers, below the header. */
+.thread {
+  position: relative;
+}
+
+.thread-track {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.thread-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 3px;
+  background: var(--brand-lime);
+  transform-origin: top;
+}
+
+/* A row inside a section: a hairline from rail to rail, with an x at each end. */
+.grid-row {
+  position: relative;
+  margin-inline: var(--grid-inset);
+  padding-inline: calc(-1 * var(--grid-inset));
+  border-top: 1px solid var(--grid-line);
+}
+
+/* Sections that a header link can jump to stop below the sticky header. */
+section[id] {
+  scroll-margin-top: var(--header-height);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The tip of the line stays at the middle of the screen */
+    .thread {
+      view-timeline-name: --thread;
+      view-timeline-inset: 50%;
+    }
+
+    .thread-line {
+      animation: thread-draw linear both;
+      animation-timeline: --thread;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes thread-draw {
+  from {
+    transform: scaleY(0);
+  }
+}

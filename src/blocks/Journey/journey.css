@@ -1,0 +1,19 @@
+/* A chapter's year lights up as the lime line reaches it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journey-year {
+      animation: journey-light linear both;
+      animation-timeline: view(block 50% 45%);
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes journey-light {
+  from {
+    color: color-mix(in oklab, var(--foreground) 40%, transparent);
+  }
+  to {
+    color: var(--brand-lime);
+  }
+}
