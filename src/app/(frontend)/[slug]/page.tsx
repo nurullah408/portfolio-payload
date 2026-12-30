@@ -9,13 +9,11 @@ import React, { cache } from 'react'
 
 import { Button } from '@/components/ui/button'
 
-import { LetterIntroBlock } from '@/blocks/LetterIntro/Component'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
-import { LogoLetterIntro } from '@/components/NIntro/LogoLetterIntro'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -79,27 +77,21 @@ export default async function Page({ params: paramsPromise }: Args) {
     return <PayloadRedirects url={url} />
   }
 
-  const { hero, intro, layout } = page
+  const { hero, layout } = page
 
-  // A Letter intro block opens the page, above the hero, and replaces the Intro tab's version
-  const letterIntro = layout?.find((block) => block.blockType === 'letterIntro')
-  const blocks = layout?.filter((block) => block.blockType !== 'letterIntro')
+  // A hero starts right under the header
+  const opensFlush = Boolean(hero?.type) && hero?.type !== 'none'
 
   return (
-    <article className={letterIntro ? 'pb-24' : 'pt-16 pb-24'}>
+    <article className={opensFlush ? 'pb-24' : 'pt-16 pb-24'}>
       <PageClient />
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />
 
       {draft && <LivePreviewListener />}
 
-      {letterIntro ? (
-        <LetterIntroBlock {...letterIntro} />
-      ) : (
-        intro?.enabled && <LogoLetterIntro intro={intro} />
-      )}
       <RenderHero {...hero} />
-      <RenderBlocks blocks={blocks} />
+      <RenderBlocks blocks={layout} />
     </article>
   )
 }

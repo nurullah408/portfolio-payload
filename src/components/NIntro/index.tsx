@@ -9,8 +9,6 @@ const SPIN_SECONDS = { off: 0, slow: 24, normal: 14, fast: 8 }
 const PUSH = { off: 0, gentle: 0.7, strong: 1.2 }
 
 type Props = {
-  /** Anchor for header links. */
-  anchor?: string
   /** A small arrow under the letter that jumps past the intro. */
   arrow?: boolean
   background: 'page' | 'blue'
@@ -32,7 +30,6 @@ type Props = {
  * section with the letter centred, and the header logo is untouched.
  */
 export const NIntro: React.FC<Props> = ({
-  anchor,
   arrow,
   background,
   caption,
@@ -196,7 +193,6 @@ export const NIntro: React.FC<Props> = ({
         data-length={scrollLength}
         data-size={size}
         data-solid={solid ? true : undefined}
-        id={anchor}
         ref={sectionRef}
       >
         <div className="n-intro-pin">

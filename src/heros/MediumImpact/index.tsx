@@ -3,45 +3,44 @@ import React from 'react'
 import type { Page } from '@/payload-types'
 
 import { AsciiReveal } from '@/components/AsciiReveal'
-import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
+import { HeroText } from '@/heros/HeroText'
 
+/** A heading over an image, from rail to rail. */
 export const MediumImpactHero: React.FC<Page['hero']> = ({ links, media, richText }) => {
-  return (
-    <AsciiReveal className="py-16">
-      <div className="container mb-8">
-        {richText && <RichText className="mb-6" data={richText} enableGutter={false} />}
+  const image = media && typeof media === 'object' ? media : null
 
-        {Array.isArray(links) && links.length > 0 && (
-          <ul className="flex gap-4">
-            {links.map(({ link }, i) => {
-              return (
-                <li key={i}>
-                  <CMSLink {...link} />
-                </li>
-              )
-            })}
-          </ul>
-        )}
-      </div>
-      <div className="container ">
-        {media && typeof media === 'object' && (
-          <div>
+  return (
+    <AsciiReveal>
+      <div className="relative flex min-h-[60svh] items-end">
+        {image && (
+          <>
             <Media
-              className="-mx-4 md:-mx-8 2xl:-mx-16"
-              imgClassName=""
+              fill
+              htmlElement={null}
+              imgClassName="object-cover"
               priority
-              resource={media}
+              resource={image}
+              size="100vw"
+              videoClassName="absolute inset-0 h-full w-full object-cover"
             />
-            {media?.caption && (
-              <div className="mt-3">
-                <RichText data={media.caption} enableGutter={false} />
-              </div>
-            )}
-          </div>
+            {/* Keeps the text readable over a bright picture */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-t from-background/90 to-background/30"
+            />
+          </>
         )}
+        <div className="container relative py-16">
+          <HeroText links={links} richText={richText} />
+        </div>
       </div>
+      {image?.caption && (
+        <div className="container py-3 text-sm text-muted-foreground">
+          <RichText data={image.caption} enableGutter={false} enableProse={false} />
+        </div>
+      )}
     </AsciiReveal>
   )
 }

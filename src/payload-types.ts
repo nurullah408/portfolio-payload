@@ -71,6 +71,7 @@ export interface Config {
     posts: Post;
     media: Media;
     categories: Category;
+    skills: Skill;
     users: User;
     redirects: Redirect;
     forms: Form;
@@ -93,6 +94,7 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    skills: SkillsSelect<false> | SkillsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
@@ -158,22 +160,26 @@ export interface UserAuthOperations {
 export interface Page {
   id: number;
   title: string;
-  intro?: {
-    /**
-     * A large first letter of the header logo that travels into the logo as the page scrolls. Shown above the hero. The letter comes from Globals → Header → Logo.
-     */
-    enabled?: boolean | null;
-    /**
-     * Optional line under the letter, e.g. your name and role. Fades out as the letter moves.
-     */
-    caption?: string | null;
-    size?: ('medium' | 'large' | 'fill') | null;
-    color?: ('lime' | 'blue' | 'foreground') | null;
-    background?: ('page' | 'blue') | null;
-    scrollLength?: ('short' | 'normal' | 'long') | null;
-  };
   hero: {
     type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact';
+    /**
+     * The page opens on the first letter of the header logo (Globals → Header → Logo), which travels into the logo as the page scrolls. The text and links below follow it.
+     */
+    letter?: {
+      /**
+       * Optional line under the letter, e.g. your role.
+       */
+      caption?: string | null;
+      size?: ('medium' | 'large' | 'fill') | null;
+      color?: ('lime' | 'blue' | 'foreground') | null;
+      background?: ('page' | 'blue') | null;
+      scrollLength?: ('short' | 'normal' | 'long') | null;
+      threeD?: boolean | null;
+      spin?: ('off' | 'slow' | 'normal' | 'fast') | null;
+      reaction?: ('off' | 'gentle' | 'strong') | null;
+      arrow?: boolean | null;
+      reveal?: boolean | null;
+    };
     richText?: {
       root: {
         type: string;
@@ -213,19 +219,12 @@ export interface Page {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Shown behind the heading.
+     */
     media?: (number | null) | Media;
   };
-  layout: (
-    | LetterIntroBlock
-    | HeadlineBlock
-    | JourneyBlock
-    | SkillsBlock
-    | CallToActionBlock
-    | ContentBlock
-    | MediaBlock
-    | ArchiveBlock
-    | FormBlock
-  )[];
+  layout: (JourneyBlock | SkillsBlock | CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
   meta?: {
     title?: string | null;
     /**
@@ -337,46 +336,6 @@ export interface Media {
       filesize?: number | null;
       filename?: string | null;
     };
-    square?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    small?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    medium?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    large?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    xlarge?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
     og?: {
       url?: string | null;
       width?: number | null;
@@ -465,80 +424,6 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LetterIntroBlock".
- */
-export interface LetterIntroBlock {
-  /**
-   * Optional line under the letter, e.g. your role. The letter itself comes from Globals → Header → Logo.
-   */
-  caption?: string | null;
-  size?: ('medium' | 'large' | 'fill') | null;
-  color?: ('lime' | 'blue' | 'foreground') | null;
-  scrollLength?: ('short' | 'normal' | 'long') | null;
-  threeD?: boolean | null;
-  spin?: ('off' | 'slow' | 'normal' | 'fast') | null;
-  reaction?: ('off' | 'gentle' | 'strong') | null;
-  arrow?: boolean | null;
-  /**
-   * Optional. A header link to /#journey jumps to the section with the anchor "journey".
-   */
-  anchor?: string | null;
-  background?: ('page' | 'blue') | null;
-  reveal?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'letterIntro';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeadlineBlock".
- */
-export interface HeadlineBlock {
-  /**
-   * The page's main heading.
-   */
-  heading: string;
-  text?: string | null;
-  links?:
-    | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: number | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: number | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-          /**
-           * Choose how the link should be rendered.
-           */
-          appearance?: ('default' | 'outline') | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Optional. A header link to /#journey jumps to the section with the anchor "journey".
-   */
-  anchor?: string | null;
-  background?: ('page' | 'blue') | null;
-  reveal?: boolean | null;
-  /**
-   * The line runs down the page from the first section with this on to the last.
-   */
-  line?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'headline';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "JourneyBlock".
  */
 export interface JourneyBlock {
@@ -612,13 +497,10 @@ export interface SkillsBlock {
   groups?:
     | {
         name: string;
-        items?:
-          | {
-              name: string;
-              description?: string | null;
-              id?: string | null;
-            }[]
-          | null;
+        /**
+         * Shown in this order.
+         */
+        skills?: (number | Skill)[] | null;
         id?: string | null;
       }[]
     | null;
@@ -641,6 +523,17 @@ export interface SkillsBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'skills';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "skills".
+ */
+export interface Skill {
+  id: number;
+  name: string;
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1182,6 +1075,10 @@ export interface PayloadLockedDocument {
         value: number | Category;
       } | null)
     | ({
+        relationTo: 'skills';
+        value: number | Skill;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
       } | null)
@@ -1253,20 +1150,24 @@ export interface PayloadMigration {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
-  intro?:
-    | T
-    | {
-        enabled?: T;
-        caption?: T;
-        size?: T;
-        color?: T;
-        background?: T;
-        scrollLength?: T;
-      };
   hero?:
     | T
     | {
         type?: T;
+        letter?:
+          | T
+          | {
+              caption?: T;
+              size?: T;
+              color?: T;
+              background?: T;
+              scrollLength?: T;
+              threeD?: T;
+              spin?: T;
+              reaction?: T;
+              arrow?: T;
+              reveal?: T;
+            };
         richText?: T;
         links?:
           | T
@@ -1288,8 +1189,6 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
-        letterIntro?: T | LetterIntroBlockSelect<T>;
-        headline?: T | HeadlineBlockSelect<T>;
         journey?: T | JourneyBlockSelect<T>;
         skills?: T | SkillsBlockSelect<T>;
         cta?: T | CallToActionBlockSelect<T>;
@@ -1311,54 +1210,6 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LetterIntroBlock_select".
- */
-export interface LetterIntroBlockSelect<T extends boolean = true> {
-  caption?: T;
-  size?: T;
-  color?: T;
-  scrollLength?: T;
-  threeD?: T;
-  spin?: T;
-  reaction?: T;
-  arrow?: T;
-  anchor?: T;
-  background?: T;
-  reveal?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeadlineBlock_select".
- */
-export interface HeadlineBlockSelect<T extends boolean = true> {
-  heading?: T;
-  text?: T;
-  links?:
-    | T
-    | {
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
-              appearance?: T;
-            };
-        id?: T;
-      };
-  anchor?: T;
-  background?: T;
-  reveal?: T;
-  line?: T;
-  id?: T;
-  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1406,13 +1257,7 @@ export interface SkillsBlockSelect<T extends boolean = true> {
     | T
     | {
         name?: T;
-        items?:
-          | T
-          | {
-              name?: T;
-              description?: T;
-              id?: T;
-            };
+        skills?: T;
         id?: T;
       };
   display?: T;
@@ -1572,56 +1417,6 @@ export interface MediaSelect<T extends boolean = true> {
               filesize?: T;
               filename?: T;
             };
-        square?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        small?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        medium?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        large?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        xlarge?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
         og?:
           | T
           | {
@@ -1651,6 +1446,16 @@ export interface CategoriesSelect<T extends boolean = true> {
         label?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "skills_select".
+ */
+export interface SkillsSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1959,7 +1764,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Header {
   id: number;
   /**
-   * Logo text in the header. The N intro block travels into its first letter.
+   * Logo text in the header. The High impact hero opens on its first letter.
    */
   logo?: string | null;
   navItems?:

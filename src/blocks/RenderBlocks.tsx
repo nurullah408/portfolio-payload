@@ -7,9 +7,7 @@ import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
-import { HeadlineBlock } from '@/blocks/Headline/Component'
 import { JourneyBlock } from '@/blocks/Journey/Component'
-import { LetterIntroBlock } from '@/blocks/LetterIntro/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
 import { SkillsBlock } from '@/blocks/Skills/Component'
 import { Thread } from '@/components/Grid/Thread'
@@ -19,15 +17,13 @@ const blockComponents = {
   content: ContentBlock,
   cta: CallToActionBlock,
   formBlock: FormBlock,
-  headline: HeadlineBlock,
   journey: JourneyBlock,
-  letterIntro: LetterIntroBlock,
   mediaBlock: MediaBlock,
   skills: SkillsBlock,
 } satisfies Record<Page['layout'][number]['blockType'], unknown>
 
 // These draw their own section. The others are wrapped in one here.
-const ownSection = new Set<string>(['headline', 'journey', 'letterIntro', 'skills'])
+const ownSection = new Set<string>(['journey', 'skills'])
 
 type LayoutBlock = Page['layout'][number]
 

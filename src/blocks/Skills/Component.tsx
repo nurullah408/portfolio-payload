@@ -18,8 +18,23 @@ export const SkillsBlock: React.FC<SkillsBlockProps> = ({
   ...settings
 }) => {
   const { className, id, reveal } = sectionProps(settings)
-  const skills = (groups || []).flatMap((group) =>
-    (group.items || []).map((item, i) => ({ ...item, group: i === 0 ? group.name : null })),
+  const shownGroups = (groups || []).map((group) => {
+    // Unpopulated IDs can't be shown, so only whole skills count
+    const picked = (group.skills || []).filter((skill) => typeof skill === 'object')
+
+    return {
+      id: group.id,
+      name: group.name,
+      // The same skill can be picked in two groups, so the group is part of the key
+      items: picked.map((skill) => ({
+        key: `${group.id}-${skill.id}`,
+        name: skill.name,
+        description: skill.description,
+      })),
+    }
+  })
+  const skills = shownGroups.flatMap((group) =>
+    group.items.map((item, i) => ({ ...item, group: i === 0 ? group.name : null })),
   )
 
   return (
@@ -35,11 +50,11 @@ export const SkillsBlock: React.FC<SkillsBlockProps> = ({
         )}
         <div className="skills-body container">
           <ul aria-hidden="true" className="skills-index">
-            {groups?.map((group) => (
+            {shownGroups.map((group) => (
               <Fragment key={group.id}>
                 <li className="skills-index-group">{group.name}</li>
-                {group.items?.map((item) => (
-                  <li className="skills-index-name" key={item.id}>
+                {group.items.map((item) => (
+                  <li className="skills-index-name" key={item.key}>
                     {item.name}
                   </li>
                 ))}
@@ -50,7 +65,7 @@ export const SkillsBlock: React.FC<SkillsBlockProps> = ({
             {skills.map((skill, i) => (
               <li
                 className="skills-row grid-row"
-                key={skill.id}
+                key={skill.key}
                 // Drafts save unfinished rows, so the name can still be empty
                 style={
                   { '--i': i, '--len': Math.max(1, skill.name?.length ?? 0) } as React.CSSProperties
@@ -73,7 +88,7 @@ export const SkillsBlock: React.FC<SkillsBlockProps> = ({
         <i
           aria-hidden="true"
           className="skills-step"
-          key={skill.id}
+          key={skill.key}
           style={{ '--i': i } as React.CSSProperties}
         />
       ))}

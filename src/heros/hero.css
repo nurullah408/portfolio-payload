@@ -1,0 +1,42 @@
+/* A hero's rich text: a display heading with a short line under it. */
+.hero-text > * + * {
+  margin-top: 1rem;
+}
+
+.hero-text h1 {
+  max-width: 9em;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.hero-text.is-large h1 {
+  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  line-height: 0.88;
+}
+
+.hero-text p {
+  max-width: 34em;
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+}
+
+.hero-text h1 + p {
+  margin-top: 1.75rem;
+}
+
+.hero-text a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero-text ul,
+.hero-text ol {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.hero-text ol {
+  list-style: decimal;
+}
