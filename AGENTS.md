@@ -21,6 +21,10 @@ Dev runs in Docker (`docker-compose.yml`):
 - Start: `pnpm docker:dev:up` · stop: `pnpm docker:dev:down`.
 - Logs: `docker logs --tail 50 portfolio_payload`.
 - SQL: `docker exec portfolio_postgres psql -U postgres -d portfolio -c "<sql>"`.
+- Uploads go to Supabase Storage when `SUPABASE_ACCESS_KEY_ID`, `SUPABASE_SECRET_ACCESS_KEY`,
+  `SUPABASE_STORAGE_ENDPOINT`, `SUPABASE_REGION` and `SUPABASE_BUCKET` are all set (`.env.production`,
+  see `src/plugins/storage.ts`). With none set they stay in `public/media`. Don't add them to
+  `.env`: the files already uploaded locally aren't in the bucket.
 - `.env` uses host `postgres`, which only resolves inside Docker. From the host, use the
   `docker exec` form above, not `psql $DATABASE_URL`.
 
@@ -121,6 +125,13 @@ look.
   and waits at the same prompt, so every request hangs. Never answer `y` there.
 - Keep block `slug`s stable; change `labels` instead when only the admin name should change.
 - Never run the seed endpoint without asking: it deletes existing pages and posts.
+
+### Uploads
+
+- Media takes JPEG, PNG, WebP and AVIF only. `src/hooks/convertToWebp.ts` turns each upload into
+  WebP at most 1920px wide.
+- `next/image` resizes for visitors, so add an entry to `imageSizes` only when code asks for that
+  size by name.
 
 ### Generated files
 
