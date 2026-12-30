@@ -15,6 +15,7 @@ const solidBackground = (el: HTMLElement): string => {
     if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c
     node = node.parentElement
   }
+  // eslint-disable-next-line no-restricted-syntax -- canvas needs a literal fallback colour
   return '#1b1e24'
 }
 
@@ -53,8 +54,10 @@ export const AsciiReveal: React.FC<Props> = ({ children, className, id }) => {
 
     const root = getComputedStyle(document.documentElement)
     const bg = solidBackground(section)
+    // eslint-disable-next-line no-restricted-syntax -- canvas needs a literal fallback colour
     const lime = root.getPropertyValue('--brand-lime').trim() || '#b8f03a'
     const family = root.getPropertyValue('--font-geist-mono').trim() || 'monospace'
+    // eslint-disable-next-line no-restricted-syntax -- canvas glyph colours, no token for these tints
     const colors = [lime, '#eceef4', '#6f89e8']
 
     let w = 0

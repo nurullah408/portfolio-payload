@@ -12,3 +12,6 @@
 **/docs/**
 tsconfig.json
 
+**/pnpm-lock.yaml
+**/admin/importMap.js
+**/eslint-suppressions.json

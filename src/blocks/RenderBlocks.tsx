@@ -15,7 +15,7 @@ const blockComponents = {
   cta: CallToActionBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
-}
+} satisfies Record<Page['layout'][number]['blockType'], unknown>
 
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]

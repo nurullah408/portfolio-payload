@@ -11,7 +11,7 @@ import React, { useState } from 'react'
 
 import type { Theme } from './types'
 
-import { useTheme } from '..'
+import { useTheme } from '@/providers/Theme'
 import { themeLocalStorageKey } from './types'
 
 export const ThemeSelector: React.FC = () => {
