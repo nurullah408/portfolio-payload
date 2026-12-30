@@ -40,24 +40,25 @@ browser").
 
 ## Where things are
 
-| Area                                               | Path                                                                        |
-| -------------------------------------------------- | --------------------------------------------------------------------------- |
-| Pages collection (tabs: Intro, Hero, Content, SEO) | `src/collections/Pages/index.ts`                                            |
-| Page route, renders intro → hero → blocks          | `src/app/(frontend)/[slug]/page.tsx`                                        |
-| Layout blocks (config + component per block)       | `src/blocks/<Name>/{config.ts,Component.tsx}`                               |
-| Block registry                                     | `src/blocks/RenderBlocks.tsx`                                               |
-| Heroes                                             | `src/heros/{HighImpact,MediumImpact,LowImpact,PostHero}`                    |
-| Header / Footer globals                            | `src/Header`, `src/Footer`                                                  |
-| ASCII section reveal                               | `src/components/AsciiReveal`                                                |
-| Grid rails, section rules, x marks                 | `src/components/Grid`, `src/app/(frontend)/styles/grid.css`                 |
-| Logo letter intro (block, or Intro tab)            | `src/components/NIntro`, `src/blocks/LetterIntro`                           |
-| 3D intro letter and its outlines                   | `src/components/NIntro/{solidLetter,outlines}.ts`                           |
-| Section blocks: headline, journey, skills          | `src/blocks/{Headline,Journey,Skills}`                                      |
-| Shared section settings                            | `src/fields/sectionSettings.ts`, `src/components/Section`                   |
-| Lime line down the left rail                       | `src/components/Grid/Thread.tsx`                                            |
-| Design tokens                                      | `src/app/(frontend)/styles/{semantic,typography,motion,spacing,tokens}.css` |
-| Generated types (do not hand-edit)                 | `src/payload-types.ts`                                                      |
-| Seed (admin "Seed" button)                         | `src/endpoints/seed`                                                        |
+| Area                                           | Path                                                                        |
+| ---------------------------------------------- | --------------------------------------------------------------------------- |
+| Pages collection (tabs: Hero, Content, SEO)    | `src/collections/Pages/index.ts`                                            |
+| Page route, renders hero → blocks              | `src/app/(frontend)/[slug]/page.tsx`                                        |
+| Layout blocks (config + component per block)   | `src/blocks/<Name>/{config.ts,Component.tsx}`                               |
+| Block registry                                 | `src/blocks/RenderBlocks.tsx`                                               |
+| Heroes (shared text and buttons: `HeroText`)   | `src/heros/{HighImpact,MediumImpact,LowImpact,PostHero}`                    |
+| Header / Footer globals                        | `src/Header`, `src/Footer`                                                  |
+| ASCII section reveal                           | `src/components/AsciiReveal`                                                |
+| Grid rails, section rules, x marks             | `src/components/Grid`, `src/app/(frontend)/styles/grid.css`                 |
+| Logo letter intro (High impact hero)           | `src/components/NIntro`                                                     |
+| 3D intro letter and its outlines               | `src/components/NIntro/{solidLetter,outlines}.ts`                           |
+| Section blocks: journey, skills                | `src/blocks/{Journey,Skills}`                                               |
+| Skills collection (picked by the Skills block) | `src/collections/Skills`                                                    |
+| Shared section settings                        | `src/fields/sectionSettings.ts`, `src/components/Section`                   |
+| Lime line down the left rail                   | `src/components/Grid/Thread.tsx`                                            |
+| Design tokens                                  | `src/app/(frontend)/styles/{semantic,typography,motion,spacing,tokens}.css` |
+| Generated types (do not hand-edit)             | `src/payload-types.ts`                                                      |
+| Seed (admin "Seed" button)                     | `src/endpoints/seed`                                                        |
 
 ## Lint rules
 
@@ -114,6 +115,9 @@ look.
   tables/columns. The dev server then stops at an interactive
   `DATA LOSS WARNING … (y/N)` prompt inside the container and the site hangs.
 - Never remove/rename schema, or drop tables, without the user's explicit OK for that change.
+- Stop the dev server before checking out a branch with fewer fields or blocks, and start it
+  again only on a branch that has them all. Otherwise push tries to drop what the branch lacks
+  and waits at the same prompt, so every request hangs. Never answer `y` there.
 - Keep block `slug`s stable; change `labels` instead when only the admin name should change.
 - Never run the seed endpoint without asking: it deletes existing pages and posts.
 
@@ -137,8 +141,9 @@ look.
 - Grid: every place a horizontal line meets a vertical one has an x. Use `GridRule` for a line
   across the page, and `.grid-row` with two `.grid-x` spans for rows inside a container.
 - Section blocks take `sectionSettings` (anchor, background, reveal, lime line), draw their own
-  section, and are listed in `ownSection` in `RenderBlocks.tsx`. The `Letter intro` block is
-  rendered by the page route, above the hero, and must be first.
+  section, and are listed in `ownSection` in `RenderBlocks.tsx`.
+- Heroes: High impact is the introduction (the logo's first letter, then a headline), Medium
+  impact a heading over an image, Low impact heading and text.
 - `--header-height` is the sticky header's height. Change it if the header changes.
 - Motion: everything must stay complete and readable without JS and under
   `prefers-reduced-motion`. Prefer CSS scroll-driven animations (`animation-timeline`) over
@@ -146,7 +151,7 @@ look.
 - Avoid generic "AI-made" patterns: monospace eyebrows like `// hello`, `01 · 02` numbering,
   dot-separated meta lines, rounded cards that lift on hover, "scroll to …" hints, `→` in
   labels, centred-everything layouts, fake terminal commands.
-  One exception, approved by the owner: the Letter intro's arrow pointing down (no text).
+  One exception, approved by the owner: the intro letter's arrow pointing down (no text).
 
 ### Git
 

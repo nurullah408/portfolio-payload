@@ -16,14 +16,11 @@ export const Skills: Block = {
       fields: [
         { name: 'name', type: 'text', required: true, label: 'Group name' },
         {
-          name: 'items',
-          type: 'array',
-          label: 'Skills',
-          minRows: 1,
-          fields: [
-            { name: 'name', type: 'text', required: true, maxLength: 40 },
-            { name: 'description', type: 'textarea', maxLength: 200 },
-          ],
+          name: 'skills',
+          type: 'relationship',
+          relationTo: 'skills',
+          hasMany: true,
+          admin: { description: 'Shown in this order.' },
         },
       ],
     },

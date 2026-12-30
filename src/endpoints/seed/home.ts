@@ -33,7 +33,6 @@ export const home: (args: HomeArgs) => RequiredDataFromCollectionSlug<'pages'> =
           },
         },
       ],
-      media: heroImage.id,
       richText: {
         root: {
           type: 'root',

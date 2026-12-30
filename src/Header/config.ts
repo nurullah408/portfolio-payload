@@ -14,7 +14,7 @@ export const Header: GlobalConfig = {
       type: 'text',
       defaultValue: 'NUR',
       admin: {
-        description: 'Logo text in the header. The N intro block travels into its first letter.',
+        description: 'Logo text in the header. The High impact hero opens on its first letter.',
       },
     },
     {

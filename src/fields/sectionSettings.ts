@@ -1,7 +1,7 @@
 import type { Field } from 'payload'
 
 /** Settings shared by the page's section blocks. */
-export const sectionSettings = ({ line = true }: { line?: boolean } = {}): Field => ({
+export const sectionSettings = (): Field => ({
   type: 'collapsible',
   label: 'Section settings',
   admin: { initCollapsed: true },
@@ -34,19 +34,14 @@ export const sectionSettings = ({ line = true }: { line?: boolean } = {}): Field
       defaultValue: true,
       label: 'Arrive as ASCII characters',
     },
-    ...(line
-      ? [
-          {
-            name: 'line',
-            type: 'checkbox',
-            defaultValue: false,
-            label: 'Lime line',
-            admin: {
-              description:
-                'The line runs down the page from the first section with this on to the last.',
-            },
-          } satisfies Field,
-        ]
-      : []),
+    {
+      name: 'line',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Lime line',
+      admin: {
+        description: 'The line runs down the page from the first section with this on to the last.',
+      },
+    },
   ],
 })

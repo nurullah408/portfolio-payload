@@ -3,26 +3,13 @@ import React from 'react'
 import type { Page } from '@/payload-types'
 
 import { AsciiReveal } from '@/components/AsciiReveal'
-import RichText from '@/components/RichText'
+import { HeroText } from '@/heros/HeroText'
 
-type LowImpactHeroType =
-  | {
-      children?: React.ReactNode
-      richText?: never
-    }
-  | (Omit<Page['hero'], 'richText'> & {
-      children?: never
-      richText?: Page['hero']['richText']
-    })
-
-export const LowImpactHero: React.FC<LowImpactHeroType> = ({ children, richText }) => {
-  return (
-    <AsciiReveal className="py-16">
-      <div className="container">
-        <div className="max-w-[48rem]">
-          {children || (richText && <RichText data={richText} enableGutter={false} />)}
-        </div>
-      </div>
-    </AsciiReveal>
-  )
-}
+/** A heading and text on the page background. */
+export const LowImpactHero: React.FC<Page['hero']> = ({ links, richText }) => (
+  <AsciiReveal className="py-24">
+    <div className="container">
+      <HeroText links={links} richText={richText} />
+    </div>
+  </AsciiReveal>
+)

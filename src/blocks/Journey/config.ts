@@ -18,7 +18,10 @@ export const Journey: Block = {
       name: 'chapters',
       type: 'array',
       minRows: 1,
-      admin: { initCollapsed: true },
+      admin: {
+        initCollapsed: true,
+        components: { RowLabel: '@/blocks/Journey/RowLabel#RowLabel' },
+      },
       fields: [
         {
           type: 'row',
