@@ -1,4 +1,7 @@
 :root {
+  /* The sticky header's height, for anything that has to sit below it */
+  --header-height: 5.875rem;
+
   /* ========================================
      Base Spacing Scale
      ======================================== */

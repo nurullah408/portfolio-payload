@@ -1,5 +1,6 @@
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { AsciiReveal } from '@/components/AsciiReveal'
+import { GridRule } from '@/components/Grid'
 import { CMSLink } from '@/components/Link'
 import RichText from '@/components/RichText'
 
@@ -41,32 +42,36 @@ export async function Footer() {
           ))}
         </div>
 
-        <div className="container grid gap-10 border-t border-white/25 pt-8 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-16">
-          <p className="text-sm text-white/75 md:self-end">
-            © {new Date().getFullYear()} {owner}
-          </p>
-          {socials.length > 0 && (
-            <nav aria-label="Elsewhere">
-              <ul className="flex flex-col gap-2">
-                {socials.map(({ link }, i) => (
-                  <li key={i}>
-                    <CMSLink className="font-medium hover:text-brand-lime" {...link} />
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
-          {navItems.length > 0 && (
-            <nav aria-label="Footer">
-              <ul className="flex flex-col gap-2">
-                {navItems.map(({ link }, i) => (
-                  <li key={i}>
-                    <CMSLink className="font-medium hover:text-brand-lime" {...link} />
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
+        {/* The divider runs from rail to rail, with an x at each end */}
+        <div className="relative pt-8">
+          <GridRule />
+          <div className="container grid gap-10 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-16">
+            <p className="text-sm text-white/75 md:self-end">
+              © {new Date().getFullYear()} {owner}
+            </p>
+            {socials.length > 0 && (
+              <nav aria-label="Elsewhere">
+                <ul className="flex flex-col gap-2">
+                  {socials.map(({ link }, i) => (
+                    <li key={i}>
+                      <CMSLink className="font-medium hover:text-brand-lime" {...link} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {navItems.length > 0 && (
+              <nav aria-label="Footer">
+                <ul className="flex flex-col gap-2">
+                  {navItems.map(({ link }, i) => (
+                    <li key={i}>
+                      <CMSLink className="font-medium hover:text-brand-lime" {...link} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
         </div>
       </AsciiReveal>
     </footer>

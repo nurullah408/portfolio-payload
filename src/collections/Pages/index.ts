@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import type { BlocksFieldValidation, CollectionConfig } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
 import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
@@ -6,9 +6,14 @@ import { Archive } from '@/blocks/ArchiveBlock/config'
 import { CallToAction } from '@/blocks/CallToAction/config'
 import { Content } from '@/blocks/Content/config'
 import { FormBlock } from '@/blocks/Form/config'
+import { Headline } from '@/blocks/Headline/config'
+import { Journey } from '@/blocks/Journey/config'
+import { LetterIntro } from '@/blocks/LetterIntro/config'
 import { MediaBlock } from '@/blocks/MediaBlock/config'
+import { Skills } from '@/blocks/Skills/config'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
+import { blocks as validateBlocks } from 'payload/shared'
 import { populatePublishedAt } from '@/hooks/populatePublishedAt'
 import { generatePreviewPath } from '@/utilities/generatePreviewPath'
 import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
@@ -20,6 +25,16 @@ import {
   OverviewField,
   PreviewField,
 } from '@payloadcms/plugin-seo/fields'
+
+// A letter intro lands in the header logo, so a page has one at most, at the very top.
+// A custom `validate` replaces the built-in check, so that one still runs afterwards.
+const validateLayout: BlocksFieldValidation = (value, options) => {
+  const rows = Array.isArray(value) ? (value as { blockType?: string }[]) : []
+  if (rows.some((row, i) => i > 0 && row.blockType === 'letterIntro')) {
+    return 'A page can have one Letter intro, and it has to be the first block.'
+  }
+  return validateBlocks(value, options)
+}
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -151,8 +166,19 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [
+                LetterIntro,
+                Headline,
+                Journey,
+                Skills,
+                CallToAction,
+                Content,
+                MediaBlock,
+                Archive,
+                FormBlock,
+              ],
               required: true,
+              validate: validateLayout,
               admin: {
                 initCollapsed: true,
               },

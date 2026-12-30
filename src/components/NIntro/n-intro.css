@@ -153,3 +153,91 @@ html.n-intro [data-logo-rest] {
     opacity: 1;
   }
 }
+
+/* The 3D letter (solidLetter.ts). */
+.n-intro-section[data-solid] .n-intro-letter {
+  position: relative;
+}
+
+.n-intro-baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+
+.n-intro-solid {
+  position: absolute;
+  max-width: none;
+}
+
+.n-intro-spin {
+  position: absolute;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+}
+
+button.n-intro-spin {
+  cursor: pointer;
+}
+
+/* Up and down swipes still scroll the page on touch screens; sideways ones turn the letter */
+.n-intro-spin[data-drag] {
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.n-intro-spin[data-held] {
+  cursor: grabbing;
+}
+
+/* The arrow past the intro. The pin reaches below the fold by the header's height at first. */
+.n-intro-arrow {
+  position: absolute;
+  bottom: calc(var(--header-height) + 1rem);
+  left: 50%;
+  translate: -50% 0;
+  padding-inline: 0.75rem;
+  color: var(--muted-foreground);
+  pointer-events: auto;
+}
+
+.n-intro-end {
+  display: block;
+  scroll-margin-top: var(--header-height);
+}
+
+/* Smaller letters when the arrow is shown, so letter, caption and arrow never collide */
+.n-intro-section[data-arrow][data-size='large'] .n-intro-letter,
+.n-intro-section[data-arrow][data-size='fill'] .n-intro-letter {
+  font-size: min(56svh, 85vw, 100svh - 21rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .n-intro-arrow svg {
+    animation: n-intro-bob 2.4s ease-in-out infinite;
+  }
+
+  .n-intro-section[data-still] .n-intro-arrow svg {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes n-intro-bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+html.n-intro .n-intro-arrow {
+  animation: n-intro-caption-out linear both;
+  animation-timeline: scroll(root);
+  animation-range: var(--n-start) var(--n-caption-end);
+}
+
+/* While the intro's ASCII cover lasts, the sticky header stays above it */
+html:has(.n-intro-pin .ascii-cover > canvas) header {
+  z-index: 31;
+}

@@ -50,7 +50,11 @@ browser").
 | Header / Footer globals                            | `src/Header`, `src/Footer`                                                  |
 | ASCII section reveal                               | `src/components/AsciiReveal`                                                |
 | Grid rails, section rules, x marks                 | `src/components/Grid`, `src/app/(frontend)/styles/grid.css`                 |
-| Logo letter intro (Intro tab)                      | `src/components/NIntro`                                                     |
+| Logo letter intro (block, or Intro tab)            | `src/components/NIntro`, `src/blocks/LetterIntro`                           |
+| 3D intro letter and its outlines                   | `src/components/NIntro/{solidLetter,outlines}.ts`                           |
+| Section blocks: headline, journey, skills          | `src/blocks/{Headline,Journey,Skills}`                                      |
+| Shared section settings                            | `src/fields/sectionSettings.ts`, `src/components/Section`                   |
+| Lime line down the left rail                       | `src/components/Grid/Thread.tsx`                                            |
 | Design tokens                                      | `src/app/(frontend)/styles/{semantic,typography,motion,spacing,tokens}.css` |
 | Generated types (do not hand-edit)                 | `src/payload-types.ts`                                                      |
 | Seed (admin "Seed" button)                         | `src/endpoints/seed`                                                        |
@@ -127,13 +131,22 @@ look.
 - Type: display `font-display` (Alumni Sans, headings and logo), body `font-sans` (Sora), mono
   Geist Mono (ASCII effects only).
 - Sections: wrap new full-width sections in `AsciiReveal`, which also draws the section's grid
-  rule. Don't add another `overflow-hidden` on it (it would clip the x marks).
+  rule. Don't add another `overflow-hidden` on it (it would clip the x marks). The ASCII cover
+  is at most one screen tall; a section with a sticky part passes `reveal={false}` and puts
+  `AsciiCover` inside that part (see Skills).
+- Grid: every place a horizontal line meets a vertical one has an x. Use `GridRule` for a line
+  across the page, and `.grid-row` with two `.grid-x` spans for rows inside a container.
+- Section blocks take `sectionSettings` (anchor, background, reveal, lime line), draw their own
+  section, and are listed in `ownSection` in `RenderBlocks.tsx`. The `Letter intro` block is
+  rendered by the page route, above the hero, and must be first.
+- `--header-height` is the sticky header's height. Change it if the header changes.
 - Motion: everything must stay complete and readable without JS and under
   `prefers-reduced-motion`. Prefer CSS scroll-driven animations (`animation-timeline`) over
   scroll listeners.
 - Avoid generic "AI-made" patterns: monospace eyebrows like `// hello`, `01 · 02` numbering,
   dot-separated meta lines, rounded cards that lift on hover, "scroll to …" hints, `→` in
   labels, centred-everything layouts, fake terminal commands.
+  One exception, approved by the owner: the Letter intro's arrow pointing down (no text).
 
 ### Git
 
